@@ -11,6 +11,22 @@ public static class ArraySelector
 
     private static int[] ListSelector(int[] list1, int[] list2, int[] select)
     {
-        return [];
+        List<int> result = new();
+        int list1_i = 0;
+        int list2_i = 0;
+        foreach (int n in select)
+        {
+            if (n == 1)
+            {
+                result.Add(list1[list1_i]);
+                list1_i++;
+            }
+            else
+            {
+                result.Add(list2[list2_i]);
+                list2_i++;
+            }
+        }
+        return result.ToArray();
     }
 }

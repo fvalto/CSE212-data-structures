@@ -18,7 +18,13 @@ public static class Divisors {
     /// <returns>List of divisors</returns>
     private static List<int> FindDivisors(int number) {
         List<int> results = new();
-        // TODO problem 1
+        foreach (int n in Enumerable.Range(1, number-1))
+        {
+            if (number % n == 0)
+            {
+                results.Add(n);
+            }
+        }
         return results;
     }
 }
