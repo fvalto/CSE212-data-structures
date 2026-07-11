@@ -11,20 +11,63 @@ public class CustomerService {
         // Test Cases
 
         // Test 1
-        // Scenario: 
-        // Expected Result: 
+        // Scenario: Trying to serve a customer when the queue is empty
+        // Expected Result: An error message should be displayed
         Console.WriteLine("Test 1");
-
-        // Defect(s) Found: 
+        var testService = new CustomerService(5);
+        testService.ServeCustomer();
+        // Defect(s) Found: the program crashes and no messages are shown, as it tries to remove the customer first, needs to check the queue first
 
         Console.WriteLine("=================");
 
         // Test 2
-        // Scenario: 
-        // Expected Result: 
+        // Scenario: Create a Queue with and inmvalid capacity number
+        // Expected Result: The queue shoul be then created with a defaul size of 10
         Console.WriteLine("Test 2");
+        testService = new CustomerService(0);
+        Console.WriteLine(testService);
 
-        // Defect(s) Found: 
+        // Defect(s) Found: All good!
+
+        Console.WriteLine("=================");
+
+        // Test 3
+        // Scenario: Add a new customer into the queue
+        // Expected Result: The queue is shown with the new customer in it
+        Console.WriteLine("Test 3");
+        testService = new CustomerService(5);
+        Console.WriteLine(testService);
+        testService.AddNewCustomer();
+        Console.WriteLine(testService);
+
+        // Defect(s) Found: All good!
+
+        Console.WriteLine("=================");
+
+        // Test 4
+        // Scenario: Add a new customer into the queue, WHEN THIS ONE IS FULL
+        // Expected Result: An error message should be displayed
+        Console.WriteLine("Test 4");
+        testService = new CustomerService(1);
+        testService.AddNewCustomer();
+        testService.AddNewCustomer();
+
+        // Defect(s) Found: All good!
+
+        Console.WriteLine("=================");
+
+        // Test 5
+        // Scenario: Serve a Customer should dequeue the customer and display the details
+        // Expected Result: An error message should be displayed
+        Console.WriteLine("Test 5");
+        testService = new CustomerService(3);
+        Console.WriteLine(testService);
+        testService.AddNewCustomer();
+        Console.WriteLine(testService);
+        testService.ServeCustomer();
+        Console.WriteLine(testService);
+
+        // Defect(s) Found: Customer was removed before their details were stored or displayed
 
         Console.WriteLine("=================");
 
@@ -67,7 +110,7 @@ public class CustomerService {
     /// </summary>
     private void AddNewCustomer() {
         // Verify there is room in the service queue
-        if (_queue.Count > _maxSize) {
+        if (_queue.Count >= _maxSize) {
             Console.WriteLine("Maximum Number of Customers in Queue.");
             return;
         }
@@ -88,9 +131,16 @@ public class CustomerService {
     /// Dequeue the next customer and display the information.
     /// </summary>
     private void ServeCustomer() {
-        _queue.RemoveAt(0);
-        var customer = _queue[0];
-        Console.WriteLine(customer);
+        if (_queue.Count == 0)
+        {
+            Console.WriteLine("There are no customers in the queue");
+        } 
+        else
+        {
+            var customer = _queue[0];
+            _queue.RemoveAt(0);
+            Console.WriteLine(customer);
+        }
     }
 
     /// <summary>
