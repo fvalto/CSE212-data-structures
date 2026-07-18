@@ -25,6 +25,19 @@
     private static int CountDuplicates(int[] data)
     {
         // Add code here.
-        return 0;
+        int duplicated = 0;
+        HashSet<int> uniqueSet = new HashSet<int>();
+        for (int i = 0; i < data.Length; i++) {
+            if (uniqueSet.Contains(data[i]))
+            {
+                duplicated++;
+            }
+            else
+            {
+            uniqueSet.Add(data[i]);
+            }
+        }
+
+        return duplicated;
     }
 }
