@@ -33,6 +33,12 @@ public class Maze
     public void MoveLeft()
     {
         // FILL IN CODE
+        int nextX = _currX-1;
+        if (!_mazeMap.ContainsKey((nextX, _currY)) || !_mazeMap[(_currX, _currY)][0])
+        {
+            throw new InvalidOperationException("Can't go that way!");
+        }
+        _currX = nextX;
     }
 
     /// <summary>
@@ -42,6 +48,12 @@ public class Maze
     public void MoveRight()
     {
         // FILL IN CODE
+        int nextX = _currX+1;
+        if (!_mazeMap.ContainsKey((nextX, _currY)) || !_mazeMap[(_currX, _currY)][1])
+        {
+            throw new InvalidOperationException("Can't go that way!");
+        }
+        _currX = nextX;
     }
 
     /// <summary>
@@ -51,6 +63,12 @@ public class Maze
     public void MoveUp()
     {
         // FILL IN CODE
+        int nextY = _currY-1;
+        if (!_mazeMap.ContainsKey((_currX, nextY)) || !_mazeMap[(_currX, _currY)][2])
+        {
+            throw new InvalidOperationException("Can't go that way!");
+        }
+        _currY = nextY;
     }
 
     /// <summary>
@@ -60,6 +78,12 @@ public class Maze
     public void MoveDown()
     {
         // FILL IN CODE
+        int nextY = _currY+1;
+        if (!_mazeMap.ContainsKey((_currX, nextY)) || !_mazeMap[(_currX, _currY)][3])
+        {
+            throw new InvalidOperationException("Can't go that way!");
+        }
+        _currY = nextY;
     }
 
     public string GetStatus()

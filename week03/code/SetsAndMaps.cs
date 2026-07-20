@@ -22,7 +22,25 @@ public static class SetsAndMaps
     public static string[] FindPairs(string[] words)
     {
         // TODO Problem 1 - ADD YOUR CODE HERE
-        return [];
+        HashSet<string> wordSet = new(words);
+        HashSet<string> pairs = new();
+
+        foreach (string word in words)
+        {
+
+            string reversedString = $"{word[1]}{word[0]}";
+            if (word == reversedString)
+            {
+                continue;   
+            }
+            if (wordSet.Contains(reversedString))
+            {
+                List<string> reversePair = new List<string> { word, reversedString };
+                reversePair.Sort();
+                pairs.Add($"{reversePair[0]} & {reversePair[1]}");
+            }
+        }
+        return pairs.ToArray();
     }
 
     /// <summary>
@@ -42,7 +60,16 @@ public static class SetsAndMaps
         foreach (var line in File.ReadLines(filename))
         {
             var fields = line.Split(",");
+            string key = fields[3];
             // TODO Problem 2 - ADD YOUR CODE HERE
+            if (degrees.ContainsKey(key))
+            {
+                degrees[key]++;
+            }
+            else
+            {
+                degrees.Add(key, 1);
+            }
         }
 
         return degrees;
@@ -67,7 +94,49 @@ public static class SetsAndMaps
     public static bool IsAnagram(string word1, string word2)
     {
         // TODO Problem 3 - ADD YOUR CODE HERE
-        return false;
+        Dictionary<char, int> charCount = new();
+        // Word1, Increment
+        foreach (char c in word1.ToUpper())
+        {
+            if (c == ' ')
+            {
+                continue;
+            }
+
+            if (charCount.ContainsKey(c))
+            {
+                charCount[c]++;
+            }
+            else
+            {
+                charCount[c] = 1;
+            } 
+        }
+
+        // Word2, Decrement
+        foreach (char c in word2.ToUpper())
+        {
+            if (c == ' ')
+            {
+                continue;
+            }
+
+            if (charCount.ContainsKey(c))
+            {
+                charCount[c]--;
+            }
+            else
+            {
+                charCount[c] = 1;
+            } 
+        }
+
+        foreach (int count in charCount.Values)
+        {
+            if (count != 0)
+                return false;
+        }
+        return true;
     }
 
     /// <summary>
@@ -96,11 +165,19 @@ public static class SetsAndMaps
 
         var featureCollection = JsonSerializer.Deserialize<FeatureCollection>(json, options);
 
+        List<string> descriptionList = new();
+        foreach (var feature in featureCollection.Features)
+        {
+            var place = feature.Properties.Place;
+            var mag = feature.Properties.Mag;
+            descriptionList.Add($"{place} - Mag {mag}");
+        }
+
         // TODO Problem 5:
         // 1. Add code in FeatureCollection.cs to describe the JSON using classes and properties 
         // on those classes so that the call to Deserialize above works properly.
         // 2. Add code below to create a string out each place a earthquake has happened today and its magitude.
         // 3. Return an array of these string descriptions.
-        return [];
+        return descriptionList.ToArray();
     }
 }
