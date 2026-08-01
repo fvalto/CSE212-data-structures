@@ -15,7 +15,14 @@ public static class Recursion
     public static int SumSquaresRecursive(int n)
     {
         // TODO Start Problem 1
-        return 0;
+        if (n <= 0)
+        {
+            return 0; // Base case
+        }
+        else
+        {
+            return (n * n) + SumSquaresRecursive(n-1);
+        }
     }
 
     /// <summary>
@@ -40,6 +47,18 @@ public static class Recursion
     public static void PermutationsChoose(List<string> results, string letters, int size, string word = "")
     {
         // TODO Start Problem 2
+        if (word.Length == size) // When the current word reaches the desired size
+        {
+            results.Add(word); // Add the current permutation to the results list
+            return;
+        }
+
+        for (int i = 0; i < letters.Length; i++)
+        {
+            char pickLetter = letters[i];
+            string remainingLetters = letters.Remove(i, 1);
+            PermutationsChoose(results, remainingLetters, size, word + pickLetter); //recursion adding picked letter to the word
+        }
     }
 
     /// <summary>
@@ -97,10 +116,21 @@ public static class Recursion
             return 4;
 
         // TODO Start Problem 3
+        if (remember == null)
+        {
+            remember = new();
+        }
+
+        if (remember.ContainsKey(s))
+        {
+            return remember[s];
+        }
 
         // Solve using recursion
-        decimal ways = CountWaysToClimb(s - 1) + CountWaysToClimb(s - 2) + CountWaysToClimb(s - 3);
-        return ways;
+        var result = CountWaysToClimb(s - 1, remember) + CountWaysToClimb(s - 2, remember) + CountWaysToClimb(s - 3, remember);
+        decimal ways =  result;
+        remember[s] = ways;
+        return ways; 
     }
 
     /// <summary>
@@ -119,6 +149,18 @@ public static class Recursion
     public static void WildcardBinary(string pattern, List<string> results)
     {
         // TODO Start Problem 4
+        int i = pattern.IndexOf("*");
+        if (i == -1)
+        {
+            results.Add(pattern);
+            return;
+        }
+
+        string replacedWith0 = pattern[..i] + "0" + pattern[(i + 1)..];
+        string replacedWith1 = pattern[..i] + "1" + pattern[(i + 1)..];
+
+        WildcardBinary(replacedWith0, results);
+        WildcardBinary(replacedWith1, results);
     }
 
     /// <summary>
